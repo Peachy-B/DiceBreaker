@@ -3,14 +3,13 @@
 | 항목 | 내용 |
 | --- | --- |
 | 저장소 주소 | https://github.com/Peachy-B/DiceBreaker |
-| 브랜치 | `main` (기준 및 최종) · `v1` · `v2` (생성 예정) |
+| 브랜치 | `main` (기준 및 최종) · `v1` · `v2` |
 | 실험 설계 날짜 | 2026-12-16 |
 | 비교한 날짜 | 플레이 테스트 후 기입 |
 
-<!-- 브랜치 생성 및 Push 완료 후 실제 GitHub 브랜치 목록을 캡처하여 images/branches.png에 저장하고 아래 주석을 해제한다.
 ![브랜치 화면](images/branches.png)
+
 *그림 8. GitHub 저장소의 브랜치 목록 (main · v1 · v2)*
--->
 
 ## 1. 같은 사양 (바꾸지 않은 것)
 
