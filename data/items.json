@@ -1,0 +1,68 @@
+[
+  {
+    "id": "Cracked",
+    "name": "깨진 주사위",
+    "price": 95,
+    "description": "선택 주사위가 족보에 포함되면 배율 3배"
+  },
+  {
+    "id": "Double",
+    "name": "묻고 더블로",
+    "price": 65,
+    "description": "최종 공격 피해 2배"
+  },
+  {
+    "id": "NoOne",
+    "name": "모포 깔기",
+    "price": 35,
+    "description": "이번 턴 이후 굴리기에서 1 제외"
+  },
+  {
+    "id": "Both",
+    "name": "탑과 바텀",
+    "price": 70,
+    "description": "공격과 방어막 동시 적용"
+  },
+  {
+    "id": "Skip",
+    "name": "타임 스토뿌",
+    "price": 50,
+    "description": "이번 보스 행동 건너뛰기"
+  },
+  {
+    "id": "Soup",
+    "name": "든든한 국밥",
+    "price": 45,
+    "description": "최대 HP의 30% 회복"
+  },
+  {
+    "id": "Big",
+    "name": "대물 주사위",
+    "price": 70,
+    "description": "주사위 합 2배"
+  },
+  {
+    "id": "Reset",
+    "name": "판 엎기",
+    "price": 30,
+    "description": "기회 소모 없이 전체 리롤"
+  },
+  {
+    "id": "Swap",
+    "name": "밑장 빼기",
+    "price": 30,
+    "description": "임의 눈금 공개 후 원하는 주사위 교체"
+  },
+  {
+    "id": "Quantum",
+    "name": "양자역학 주사위",
+    "price": 55,
+    "description": "선택 주사위의 두 후보 중 높은 족보 선택"
+  },
+  {
+    "id": "Blood",
+    "name": "핏빛 주사위",
+    "price": 60,
+    "description": "실제 피해의 50% 회복"
+  }
+]
