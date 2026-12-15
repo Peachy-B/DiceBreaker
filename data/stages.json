@@ -5,18 +5,18 @@
       "stage": 1,
       "name": "해골 경비병",
       "targetSeconds": 120,
-      "hp": 220,
-      "attack": 12,
-      "chargeAttack": 26,
+      "hp": 240,
+      "attack": 10,
+      "chargeAttack": 20,
       "reward": 100
     },
     {
       "stage": 2,
       "name": "철갑 골렘",
       "targetSeconds": 150,
-      "hp": 300,
-      "attack": 15,
-      "chargeAttack": 32,
+      "hp": 280,
+      "attack": 12,
+      "chargeAttack": 25,
       "reward": 130
     },
     {
@@ -24,26 +24,26 @@
       "name": "심연의 마법사",
       "targetSeconds": 180,
       "hp": 380,
-      "attack": 18,
-      "chargeAttack": 38,
+      "attack": 15,
+      "chargeAttack": 30,
       "reward": 160
     },
     {
       "stage": 4,
       "name": "핏빛 기사",
       "targetSeconds": 210,
-      "hp": 460,
-      "attack": 21,
-      "chargeAttack": 44,
+      "hp": 480,
+      "attack": 17,
+      "chargeAttack": 35,
       "reward": 190
     },
     {
       "stage": 5,
       "name": "주사위의 군주",
       "targetSeconds": 240,
-      "hp": 540,
-      "attack": 24,
-      "chargeAttack": 50,
+      "hp": 600,
+      "attack": 20,
+      "chargeAttack": 40,
       "reward": 220
     }
   ]

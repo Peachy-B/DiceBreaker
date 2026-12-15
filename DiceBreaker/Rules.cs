@@ -54,14 +54,62 @@ public sealed class BattleSystem
     public void New(){State=new();State.Boss.Hp=Stage.Hp;Say("Space: 최초 전체 굴리기");}
     public void Restore(GameState state){State=state;Say("저장된 게임을 불러왔습니다.");}
     public void Roll(){var s=State;var d=s.Dice;if(s.PendingSwap!=0){Say("먼저 교체할 주사위를 확정하세요.");return;}if(d.RollsLeft==0){Say("남은 굴리기 기회가 없습니다.");return;}if(d.Rolled&&!d.Selected.Any(v=>v)){Say("리롤할 주사위를 먼저 선택하세요.");return;}d.Roll(!d.Rolled,s.ActiveItem==ItemId.NoOne);d.RollsLeft--;Say("주사위를 굴렸습니다.");}
-    public int Result(bool attack){var s=State;if(!s.Dice.Rolled)return 0;var hand=HandEvaluator.Evaluate(s.Dice.Values);int numerator=hand.Sum*hand.TwiceMultiplier;if(s.ActiveItem==ItemId.Cracked&&hand.Contains(s.ItemSlot))numerator*=3;if(s.ActiveItem==ItemId.Big||attack&&s.ActiveItem==ItemId.Double)numerator*=2;return numerator/2;}
+    public HandResult EffectiveHand()
+    {
+        var s = State;
+        var hand = HandEvaluator.Evaluate(s.Dice.Values);
+
+        if (s.ActiveItem != ItemId.Cracked)
+            return hand;
+
+        return hand.Kind switch
+        {
+            Hand.None => hand with
+            { Kind = Hand.Pair, Name = "원 페어", TwiceMultiplier = 3 },
+            Hand.Pair => hand with
+            { Kind = Hand.TwoPair, Name = "투 페어", TwiceMultiplier = 4 },
+            Hand.TwoPair => hand with
+            { Kind = Hand.Triple, Name = "트리플", TwiceMultiplier = 5 },
+            Hand.Triple => hand with
+            { Kind = Hand.SmallStraight, Name = "스몰 스트레이트", TwiceMultiplier = 6 },
+            Hand.SmallStraight => hand with
+            { Kind = Hand.FullHouse, Name = "풀 하우스", TwiceMultiplier = 7 },
+            Hand.FullHouse => hand with
+            { Kind = Hand.Four, Name = "포카드", TwiceMultiplier = 8 },
+            Hand.Four => hand with
+            { Kind = Hand.LargeStraight, Name = "라지 스트레이트", TwiceMultiplier = 9 },
+            Hand.LargeStraight => hand with
+            { Kind = Hand.Yacht, Name = "야추", TwiceMultiplier = 12 },
+            _ => hand
+        };
+    }
+
+    public int Result(bool attack)
+    {
+        var s = State;
+
+        if (!s.Dice.Rolled)
+            return 0;
+
+        int result = EffectiveHand().Score;
+
+        if (attack && s.ActiveItem == ItemId.Double)
+            result *= 2;
+
+        return result;
+    }
     public void Use(ItemId id,int slot)
     {
         var s=State;if(s.ActiveItem!=null){Say("한 턴에 아이템은 하나만 사용 가능합니다.");return;}
         if(!s.Dice.Rolled && id!=ItemId.NoOne && id!=ItemId.Soup){Say("최초 굴리기 후 사용하세요.");return;}
         if((id==ItemId.NoOne)&&s.Dice.RollsLeft==0){Say("남은 리롤이 없습니다.");return;}
         if(!s.Inventory.Take(id)){Say("아이템이 없습니다.");return;}s.ActiveItem=id;s.ItemSlot=slot;Say(GameData.Items.First(i=>i.Id==id).Name+" 사용!");
-        switch(id){case ItemId.Soup: Heal(s.Player.MaxHp*30/100);break;case ItemId.Reset:s.Dice.Roll(true,false);break;case ItemId.Swap:s.PendingSwap=Random.Shared.Next(1,7);break;case ItemId.Quantum:
+        switch(id){case ItemId.Soup: Heal(s.Player.MaxHp*30/100);break;
+            case ItemId.Big:
+                s.Dice.Values[slot] = 6;
+                Say("대물 주사위: 선택한 주사위의 눈금을 6으로 변경!");
+                break;
+            case ItemId.Reset:s.Dice.Roll(true,false);break;case ItemId.Swap:s.PendingSwap=Random.Shared.Next(1,7);break;case ItemId.Quantum:
             int old=s.Dice.Values[slot], other=Random.Shared.Next(1,6);if(other>=old)other++;var before=HandEvaluator.Evaluate(s.Dice.Values);s.Dice.Values[slot]=other;var after=HandEvaluator.Evaluate(s.Dice.Values);if((int)after.Kind<(int)before.Kind||after.Kind==before.Kind&&after.Score<before.Score)s.Dice.Values[slot]=old;Say($"양자역학: {old} / {other} 중 {s.Dice.Values[slot]} 선택");break;}
     }
     public void Swap(int slot){var s=State;if(s.PendingSwap==0)return;s.Dice.Values[slot]=s.PendingSwap;s.PendingSwap=0;Say("주사위를 교체했습니다.");}
@@ -72,7 +120,7 @@ public sealed class BattleSystem
         bool hit=attack||s.ActiveItem==ItemId.Both, guard=!attack||s.ActiveItem==ItemId.Both;
         int damage=hit?Math.Min(s.Boss.Hp,Result(true)):0;int shield=guard?Result(false):0;
         s.Boss.Hp-=damage;s.Player.Shield=Math.Min(s.Player.MaxHp,s.Player.Shield+shield);
-        if(hit&&s.ActiveItem==ItemId.Blood)Heal(damage/2);
+        if(hit&&s.ActiveItem==ItemId.Blood)Heal(damage);
         if(s.Boss.Hp<=0){s.Player.Gold+=Stage.Reward;s.Scene=s.StageIndex==GameData.Table.Stages.Count-1?Scene.Victory:Scene.Shop;Say($"보스 격파! +{Stage.Reward} 골드");return;}
         int received=0,blocked=0;bool skipped=s.ActiveItem==ItemId.Skip;
         if(!skipped){int incoming=s.Boss.NextDamage(Stage);blocked=Math.Min(incoming,s.Player.Shield);s.Player.Shield-=blocked;received=incoming-blocked;s.Player.Hp=Math.Max(0,s.Player.Hp-received);s.Boss.Turn++;}
