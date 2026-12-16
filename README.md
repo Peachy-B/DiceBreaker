@@ -156,7 +156,7 @@ DiceBreaker/
 ├── data/
 │   ├── stages.json              # 보스 능력치 및 초기 목표 시간
 │   ├── items.json               # 아이템 가격 및 설명
-│   └── stages-plan.csv          # 초기 스테이지 계획표
+│   └── stages-plan.csv          # 최종 v3 수치 계획표 (초기 목표 시간 유지)
 ├── docs/                        # 과제 문서 및 이미지
 ├── prompts/                     # AI 활용 프롬프트 템플릿
 ├── .gitignore
